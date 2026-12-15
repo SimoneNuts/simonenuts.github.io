@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simone Le Noci</title>
+<meta name="claude:search" content="Personal website and portfolio of Simone Le Noci, backend engineer. An illustrated portrait made of thousands of dots breaks when clicked and repairs itself, or hands over to a real photo, then turns into a car, a robot fleet, a map of Italy and a drum kit while scrolling. Projects, CV timeline and contacts follow. Deep wine red, pale pink and vermilion.">
+<meta name="description" content="Backend engineer working on distributed systems, cloud and AI-assisted engineering for automotive, robotics and healthcare.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="canonical" href="https://simonenuts.github.io/">
+<meta name="theme-color" content="#3b0718"><meta property="og:type" content="website"><meta property="og:url" content="https://simonenuts.github.io/"><meta property="og:image" content="https://simonenuts.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Simone Le Noci, backend engineer"><meta property="og:description" content="I build the services other teams depend on. Try taking my portrait down.">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--wine:#3b0718;--deep:#2a0410;--shell:#ffe4da;--rose:#f3b6ad;--red:#ff5232}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--wine);color:var(--shell);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-stretch:118%;font-weight:800;line-height:1.03;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.3vw,56px)}h3{font-size:clamp(22px,2.2vw,28px);line-height:1.12}
+p{margin:0;max-width:60ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.band{padding:clamp(64px,9vw,132px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--red);color:var(--deep);font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--shell)}.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:absolute;z-index:5;inset:0 0 auto;padding:18px max(5vw,20px);display:flex;justify-content:flex-end;gap:26px;font-weight:600;font-size:16px}
+header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline}
+#story{position:relative}
+#rail{position:absolute;inset:0}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#pin canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#hud{position:absolute;right:max(5vw,20px);bottom:22px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;background:var(--wine);padding:5px 12px;border-radius:99px}
+#hud.bad{background:var(--red);color:var(--deep)}
+.step{position:relative;min-height:150vh;pointer-events:none;padding:0 max(5vw,20px)}
+.step>div{position:sticky;top:0;height:100vh;height:100svh;max-width:1400px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.step>div>*{max-width:min(44vw,540px)}.step a,.step button{pointer-events:auto}
+.step:last-child{min-height:100vh;min-height:100svh}
+h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weight:900}
+.step .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.who{color:var(--rose);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.hint{color:var(--rose);font-size:16px}
+@media(max-width:859px){
+ header{justify-content:center;gap:24px;padding-block:6px}
+ .step{padding:0}.step>div{justify-content:flex-end;gap:0}
+ .step>div>*{max-width:none;background:var(--wine);padding:0 20px 12px;margin:0}
+ .step>div>:first-child{padding-top:18px}.step>div>:last-child{padding-bottom:26px}
+ .step .lead{font-size:17px}h1{font-size:clamp(46px,15vw,84px)}
+ #hud{bottom:auto;top:52px;right:50%;transform:translateX(50%);white-space:nowrap}
+}
+</style>
+<header><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a></header>
+<main>
+<section id="story" aria-label="Introduction">
+ <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas><div id="hud" aria-hidden="true"></div></div></div>
+ <div class="step"><div>
+  <h1>Simone Le Noci</h1>
+  <p class="lead">Backend engineer. I build the services other teams depend on, so staying up is the whole job.</p>
+  <p class="hint">This portrait is a system of <span id="n">17,690</span> dots. Click it and it repairs itself. Take it down and the real me steps in.</p>
+  <p class="row"><button class="btn" id="kill" type="button">Take it down</button></p>
+ </div></div>
+ <div class="step"><div>
+  <h2>Cars need to know who’s asking</h2>
+  <p class="who">BMW and Toyota Motor Europe, at Concept Reply since 2025</p>
+  <p class="lead">I build microservices and authorization components on AWS. I also led the move of legacy Node.js services to Java, which cut resource use and raised throughput.</p>
+  <p class="hint">Java, Quarkus, TypeScript, AWS</p>
+ </div></div>
+ <div class="step"><div>
+  <h2>Robots have to share the floor</h2>
+  <p class="who">Open-RMF fleet management, at Concept Reply</p>
+  <p class="lead">Low-latency services that hand out missions to autonomous robots, real-time streaming from edge devices to the cloud, and live telemetry dashboards for the people watching.</p>
+  <p class="hint">Real-time data, REST APIs, React, CI/CD</p>
+ </div></div>
+ <div class="step"><div>
+  <h2>Health records should follow the patient</h2>
+  <p class="who">Fascicolo Sanitario Elettronico 2.0, at IBM from 2022 to 2025</p>
+  <p class="lead">Italy’s national electronic health record. I worked on the Java microservices that exchange clinical data between regional and national systems, under strict compliance rules.</p>
+  <p class="hint">Java, Azure, SQL, API security</p>
+ </div></div>
+ <div class="step"><div>
+  <h2>Off the clock, I keep time</h2>
+  <p class="who">Jazz drummer</p>
+  <p class="lead">Playing in a band is good training for distributed systems: everyone works independently, everyone listens, and nobody waits for a central coordinator.</p>
+  <p class="hint">The kit is playing a swing pattern. You’ll have to imagine the sound.</p>
+ </div></div>
+</section>
+
+<style>
+#projects{background:var(--rose);color:var(--deep)}
+#projects h2{margin-bottom:clamp(32px,5vw,64px)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--shell);border-radius:28px;overflow:hidden}
+.feat .t,.duo .t{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.feat .t{justify-content:center}.feat h3{font-size:clamp(34px,4.4vw,60px)}
+.feat .pic{background:#f39a4b;height:clamp(340px,42vw,540px);display:flex;justify-content:center;overflow:hidden}
+.feat img{width:min(62%,300px);height:auto;align-self:flex-start;margin-top:48px;border-radius:26px;border:7px solid var(--deep)}
+#projects .btn{background:var(--deep);color:var(--shell)}#projects .btn:hover{background:var(--red);color:var(--deep)}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.enr{background:#eae6dc;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.enr b{font:400 clamp(64px,10.5vw,148px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;color:#12110f;padding:clamp(24px,4vw,48px) clamp(24px,4vw,56px) 0}
+.enr .t{padding-top:20px}
+.list{display:flex;flex-direction:column;gap:24px}.list>article{flex:1;border:2px solid var(--deep);border-radius:28px}
+.list .t{padding:clamp(24px,3vw,36px)}
+@media(max-width:859px){.feat,.duo{grid-template-columns:minmax(0,1fr)}.enr b{font-size:21vw}}
+</style>
+<section id="projects" class="band"><div class="in">
+ <h2>Projects you can open</h2>
+ <article class="feat"><div class="t"><h3>CozyMix</h3>
+  <p>An ambient sound mixer for focus, rest or sleep: rain on the window, a fireplace, a night train. No account, no ads and no tracking, and it works offline.</p>
+  <p>Built with Next.js, TypeScript and Web Audio, with unit and end-to-end tests behind every deploy.</p>
+  <p class="row"><a class="btn" href="https://simonenuts.github.io/cozymix/">Open CozyMix</a><a href="https://github.com/SimoneNuts/cozymix">Read the code</a></p></div>
+  <div class="pic"><img src="cozy.jpg" width="400" height="866" alt="CozyMix on a phone, with scenes, sound tiles and volume sliders"></div></article>
+ <div class="duo">
+  <article class="enr"><b aria-hidden="true">Enrico<br>Le Noci</b><div class="t"><h3>A website for a jazz guitarist</h3>
+   <p>Enrico is my brother and plays in New York. His site brings together the new album, videos, reviews and a press kit that promoters can download.</p>
+   <a href="https://enricolenoci.com">Visit enricolenoci.com</a></div></article>
+  <div class="list">
+   <article class="t"><h3>Open-RMF backend docs</h3><p>Unofficial documentation, in Italian, that explains the robotics framework’s API server, security and event channels without reading the source.</p><a href="https://github.com/SimoneNuts/open-rmf-backend-unofficial-docs">See the docs on GitHub</a></article>
+   <article class="t"><h3>Watching classifiers age</h3><p>My thesis: how to monitor the quality of machine learning models that label software issues automatically.</p><a href="https://github.com/collab-uniba/Monitoring_Issue_Report_Classifiers">See the research code</a></article>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#work{background:var(--red);color:var(--deep)}
+#work .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+#work h2{font-size:clamp(36px,5.6vw,76px)}#work .r{display:grid;gap:32px;font-size:18px}#work h3{margin-bottom:8px}
+#cv{background:var(--wine)}#cv h2{margin-bottom:clamp(28px,4vw,56px)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 32px;padding:28px 0;border-top:2px solid #6d2438}
+.job time{color:var(--rose);font-weight:600}.job p{margin-top:8px}.job .who{margin-top:4px}
+@media(max-width:859px){#work .in,.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work" class="band"><div class="in">
+ <h2>AI makes us faster. Someone still has to own the quality.</h2>
+ <div class="r">
+  <div><h3>Agents, every day</h3><p>I use AI agents and Claude for coding, reviews and design discussions. What interests me is how a team gets the speed without losing control.</p></div>
+  <div><h3>A reference point for the team</h3><p>At Concept Reply, I’m who the backend team turns to on coding standards, code quality and architectural decisions. Technical leadership is where I’m heading.</p></div>
+  <div><h3>People before code</h3><p>As Vice President of ESN Bari I coordinated more than 50 volunteers.</p></div>
+  <div><h3>My house is in production too</h3><p>A small server at home runs Proxmox and Home Assistant, and Claude helps me maintain the configuration.</p></div>
+ </div>
+</div></section>
+
+<section id="cv" class="band"><div class="in">
+ <h2>The short CV</h2>
+ <div class="job"><time>June 2025 to today</time><div><h3>Backend Engineer</h3><p class="who">Concept Reply</p><p>Automotive and robotics projects for international clients, with AI agents as a core part of the workflow.</p></div></div>
+ <div class="job"><time>2022 to 2025</time><div><h3>Backend and Cloud Developer</h3><p class="who">IBM, Bari</p><p>National electronic health record: Java microservices, integration of legacy systems with Azure. Started as a full stack intern.</p></div></div>
+ <div class="job"><time>2020 to 2024</time><div><h3>Bachelor’s degree in Computer Science, 110/110 cum laude</h3><p class="who">University of Bari</p><p>Completed while working full time at IBM.</p></div></div>
+ <div class="job"><time>Certifications</time><div><p style="margin:0">IBM watsonx Essentials, IBM Security and Privacy by Design Foundations, IBM Agile Explorer, and two Cisco CCNA Routing and Switching courses.</p></div></div>
+</div></section>
+</main>
+<style>
+#contact{background:var(--shell);color:var(--deep);padding-bottom:32px}
+#contact .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+#contact h2{font-size:clamp(44px,7.4vw,104px);line-height:.95}#contact p{margin:24px 0;font-size:19px}
+#contact img{width:100%;height:auto;max-width:400px;border-radius:28px;display:block;justify-self:end}
+#contact .big{display:flex;flex-wrap:wrap;gap:12px}#contact .btn:hover{background:var(--deep);color:var(--shell)}
+#contact .mail{flex-basis:100%;font-weight:700;font-stretch:110%;font-size:clamp(17px,2.5vw,32px);margin-bottom:10px;overflow-wrap:anywhere}
+#contact small{display:block;max-width:1240px;margin:72px auto 0;font-size:15px}
+@media(max-width:859px){#contact .in{grid-template-columns:minmax(0,1fr)}#contact img{justify-self:start;max-width:260px;order:-1}}
+</style>
+<footer id="contact" class="band"><div class="in"><div>
+ <h2>Come and say hello</h2>
+ <p>I’m always happy to talk about distributed systems, cloud platforms, AI-assisted engineering and music.</p>
+ <div class="big"><a class="mail" href="mailto:simone.le.noci.it@gmail.com">simone.le.noci.it@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/simone-le-noci/">LinkedIn</a><a class="btn" href="https://github.com/SimoneNuts">GitHub</a></div></div>
+ <img src="photo.jpg" width="720" height="720" alt="Simone smiling, with round glasses, a white shirt and a navy jacket">
+</div><small>© 2026 Simone Le Noci, Puglia, Italy</small></footer>
+
+<script src="data.js"></script>
+<script src="dots.js"></script>
+</body></html>
