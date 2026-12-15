@@ -6,7 +6,7 @@
 <meta name="description" content="Backend engineer working on distributed systems, cloud and AI-assisted engineering for automotive, robotics and healthcare.">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="canonical" href="https://simonenuts.github.io/">
 <meta name="theme-color" content="#3b0718"><meta property="og:type" content="website"><meta property="og:url" content="https://simonenuts.github.io/"><meta property="og:image" content="https://simonenuts.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Simone Le Noci, backend engineer"><meta property="og:description" content="I build the services other teams depend on. Try taking my portrait down.">
+<meta property="og:title" content="Simone Le Noci, backend engineer"><meta property="og:description" content="I build the services other teams depend on. Poke my portrait: it recovers on its own.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
@@ -31,8 +31,6 @@ header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:unde
 #rail{position:absolute;inset:0}
 #pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #pin canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
-#hud{position:absolute;right:max(5vw,20px);bottom:22px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;background:var(--wine);padding:5px 12px;border-radius:99px}
-#hud.bad{background:var(--red);color:var(--deep)}
 .step{position:relative;min-height:150vh;pointer-events:none;padding:0 max(5vw,20px)}
 .step>div{position:sticky;top:0;height:100vh;height:100svh;max-width:1400px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px}
 .step>div>*{max-width:min(44vw,540px)}.step a,.step button{pointer-events:auto}
@@ -43,25 +41,36 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 .who{color:var(--rose);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 .hint{color:var(--rose);font-size:16px}
+#small{position:absolute;visibility:hidden;width:1px;height:100vh;height:100svh}
+/* Phones: no pinned text, everything moves with the finger. dots.js sets each gap for the picture. */
 @media(max-width:859px){
- header{justify-content:center;gap:24px;padding-block:6px}
- .step{padding:0}.step>div{justify-content:flex-end;gap:0}
- .step h1{width:auto;padding-right:calc(100% - 5.2em)}
- .step>div>*{max-width:none;background:var(--wine);padding:0 20px 12px;margin:0}
- .step>div>:first-child{padding-top:18px}.step>div>:last-child{padding-bottom:26px}
- .step .lead{font-size:17px}h1{font-size:clamp(46px,15vw,84px)}
- #hud{bottom:auto;top:52px;right:50%;transform:translateX(50%);white-space:nowrap}
+ header{justify-content:space-between;padding:4px 20px}
+ #pin{height:100vh;height:100lvh}
+ .step,.step:last-child{min-height:0;padding:0}
+ .step>div{position:static;height:auto;display:block;padding-top:60svh}
+ .step>div>*{max-width:none;margin:0;padding:0 20px 14px;background:var(--wine);position:relative}
+ .step>div>:first-child::before{content:"";position:absolute;inset:auto 0 100%;height:44px;background:linear-gradient(#3b071800,var(--wine))}
+ .step>div>:last-child{padding-bottom:26px}
+ .step>div>:last-child::after{content:"";position:absolute;inset:100% 0 auto;height:44px;background:linear-gradient(var(--wine),#3b071800)}
+ .step h1{width:auto;font-size:min(20.6vw,150px);letter-spacing:-.035em;padding-bottom:18px}
+ .step h2{font-size:clamp(34px,10.4vw,64px);padding-bottom:16px}
+ .step .lead{font-size:18px}
+ #rail+.step>div{display:flex;flex-direction:column;gap:0}#rail+.step .hint{order:1;padding-bottom:26px}#rail+.step .row{padding-bottom:20px}
+ #rail+.step .row::after,.step:last-child>div>:last-child::after{display:none}
+ #rail+.step .hint::after{content:"";position:absolute;inset:100% 0 auto;height:44px;background:linear-gradient(var(--wine),#3b071800)}
+ .btn{min-height:52px;padding:0 26px}
 }
 </style>
 <header><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a></header>
 <main>
 <section id="story" aria-label="Introduction">
- <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas><div id="hud" aria-hidden="true"></div></div></div>
+ <div id="small" aria-hidden="true"></div>
+ <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas></div></div>
  <div class="step"><div>
   <h1>Simone Le&nbsp;Noci</h1>
   <p class="lead">Backend engineer. I build the services other teams depend on, so staying up is the whole job.</p>
-  <p class="hint">This portrait is a system of <span id="n">17,690</span> dots. Click it and it repairs itself. Take it down and the real me steps in.</p>
-  <p class="row"><button class="btn" id="kill" type="button">Take it down</button></p>
+  <p class="hint">Poke the portrait. Like my services, it recovers on its own.</p>
+  <p class="row"><button class="btn" id="kill" type="button">See the real me</button></p>
  </div></div>
  <div class="step"><div>
   <h2>Cars need to know who’s asking</h2>
@@ -104,7 +113,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 .enr .t{padding-top:20px}
 .list{display:flex;flex-direction:column;gap:24px}.list>article{flex:1;border:2px solid var(--deep);border-radius:28px}
 .list .t{padding:clamp(24px,3vw,36px)}
-@media(max-width:859px){.feat,.duo{grid-template-columns:minmax(0,1fr)}.enr b{font-size:21vw}}
+@media(max-width:859px){h2,#projects h2,#cv h2{font-size:clamp(36px,10.6vw,64px)}.feat,.duo{grid-template-columns:minmax(0,1fr)}.enr b{font-size:21vw}}
 </style>
 <section id="projects" class="band"><div class="in">
  <h2>Projects you can open</h2>
@@ -131,7 +140,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 #cv{background:var(--wine)}#cv h2{margin-bottom:clamp(28px,4vw,56px)}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 32px;padding:28px 0;border-top:2px solid #6d2438}
 .job time{color:var(--rose);font-weight:600}.job p{margin-top:8px}.job .who{margin-top:4px}
-@media(max-width:859px){#work .in,.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:859px){#work .in,.job{grid-template-columns:minmax(0,1fr)}#work h2{font-size:clamp(36px,11vw,68px)}}
 </style>
 <section id="work" class="band"><div class="in">
  <h2>AI makes us faster. Someone still has to own the quality.</h2>
@@ -159,7 +168,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 #contact .big{display:flex;flex-wrap:wrap;gap:12px}#contact .btn:hover{background:var(--deep);color:var(--shell)}
 #contact .mail{flex-basis:100%;font-weight:700;font-stretch:110%;font-size:clamp(17px,2.5vw,32px);margin-bottom:10px;overflow-wrap:anywhere}
 #contact small{display:block;max-width:1240px;margin:72px auto 0;font-size:15px}
-@media(max-width:859px){#contact .in{grid-template-columns:minmax(0,1fr)}#contact img{justify-self:start;max-width:260px;order:-1}}
+@media(max-width:859px){#contact h2{font-size:15vw}#contact .in{grid-template-columns:minmax(0,1fr)}#contact img{max-width:none;order:-1}}
 </style>
 <footer id="contact" class="band"><div class="in"><div>
  <h2>Come and say hello</h2>
@@ -168,6 +177,6 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
  <img src="photo.jpg" width="720" height="720" alt="Simone smiling, with round glasses, a white shirt and a navy jacket">
 </div><small>© 2026 Simone Le Noci, Puglia, Italy</small></footer>
 
-<script src="data.js"></script>
-<script src="dots.js"></script>
+<script src="data.js?v=3"></script>
+<script src="dots.js?v=3"></script>
 </body></html>

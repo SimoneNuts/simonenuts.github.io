@@ -1,6 +1,6 @@
 // Every dot has one home per scene. Scrolling blends between homes; a click pushes dots off, and a spring brings them back.
 {
-const $=s=>document.querySelector(s),cv=$('#c'),hud=$('#hud'),story=$('#story'),pin=$('#pin'),steps=[...document.querySelectorAll('.step')];
+const $=s=>document.querySelector(s),cv=$('#c'),story=$('#story'),pin=$('#pin'),steps=[...document.querySelectorAll('.step')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,G=DATA.g;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
 
@@ -16,9 +16,8 @@ const first=cells(DATA.p),spare=cells(DATA.a),pairs=[];
 const spot=i=>[(i%G+.5)/G*2-1,(Math.floor(i/G)+.5)/G*2-1],rgb=v=>[(v>>11)/31,(v>>5&63)/63,(v&31)/31];
 // Near the sides and the bottom the dots shrink away, so the bust never ends in a hard square edge.
 const edge=([x,y])=>{const s=smooth((1-Math.abs(x))/.42),b=smooth((1-y)/.34),f=s*b;return 1.34*Math.pow(clamp(f*1.12-Math.random()*.12),.6)};
-const N=pairs.length,fmt=n=>n.toLocaleString('en'),P0=pairs.map(p=>[...spot(p[0]),edge(spot(p[0])),0]),col=pairs.flatMap(p=>rgb(first.get(p[0])));
+const N=pairs.length,P0=pairs.map(p=>[...spot(p[0]),edge(spot(p[0])),0]),col=pairs.flatMap(p=>rgb(first.get(p[0])));
 const colB=Float32Array.from(pairs.flatMap(p=>rgb(spare.get(p[1])))),posB=Float32Array.from(pairs.flatMap(p=>spot(p[1]))),sizB=Float32Array.from(pairs.map(p=>edge(spot(p[1]))));
-$('#n').textContent=fmt(N);
 
 // Draw a shape on a hidden canvas, then spread n dots evenly over it. Grey level sets the density.
 const sample=(n,draw,size=1,g=0)=>{
@@ -69,95 +68,127 @@ const drum=(x,cx,cy,rx,ry,h)=>{a(x,.4);x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,M
 const cym=(x,cx,cy,r,rot)=>{a(x,.65);ell(x,cx,cy,r,r*.16,rot);x.fill();a(x,1);x.lineWidth=.012;x.stroke();ell(x,cx,cy-.02,r*.2,r*.1,rot);x.fill()};
 const kit=[...part(.09,0,x=>{x.lineWidth=.014;const l=(...p)=>{x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.stroke()};
   l(-.8,-.12,-.8,.78);l(-.94,.86,-.8,.66,-.66,.86);l(.68,-.4,.74,.8);l(.6,.86,.74,.68,.9,.86);l(-.42,-.56,-.4,-.1);l(-.5,.42,-.5,.74);l(-.64,.86,-.5,.7,-.36,.86);l(.34,.2,.34,.86);l(.86,.2,.86,.86)},.9),
- ...part(.29,50,x=>{a(x,.35);ell(x,.0,.42,.4);x.fill();a(x,1);x.lineWidth=.045;x.stroke();x.lineWidth=.012;ell(x,0,.42,.33);x.stroke();for(let i=0;i<8;i++){const t=i*TAU/8+.39;x.beginPath();x.moveTo(Math.cos(t)*.37,.42+Math.sin(t)*.37);x.lineTo(Math.cos(t)*.44,.42+Math.sin(t)*.44);x.stroke()}}),
- ...part(.13,51,x=>drum(x,-.52,.2,.21,.06,.15)),...part(.13,0,x=>drum(x,-.03,-.28,.2,.07,.2)),...part(.17,0,x=>drum(x,.6,.16,.25,.075,.36)),
- ...part(.08,52,x=>cym(x,.62,-.46,.33,.16)),...part(.05,53,x=>{cym(x,-.8,-.14,.19,0);cym(x,-.8,-.085,.19,0)}),...part(.06,0,x=>cym(x,-.4,-.6,.27,-.14))];
-const beats={50:[[0,.5],[1,.35],[2,.5],[3,.35]],51:[[2.667,1]],52:[[0,1],[1,1],[1.667,.7],[2,1],[3,1],[3.667,.7]],53:[[1,1],[3,1]]};
+ ...part(.29,70,x=>{a(x,.35);ell(x,.0,.42,.4);x.fill();a(x,1);x.lineWidth=.045;x.stroke();x.lineWidth=.012;ell(x,0,.42,.33);x.stroke();for(let i=0;i<8;i++){const t=i*TAU/8+.39;x.beginPath();x.moveTo(Math.cos(t)*.37,.42+Math.sin(t)*.37);x.lineTo(Math.cos(t)*.44,.42+Math.sin(t)*.44);x.stroke()}}),
+ ...part(.13,71,x=>drum(x,-.52,.2,.21,.06,.15)),...part(.13,0,x=>drum(x,-.03,-.28,.2,.07,.2)),...part(.17,0,x=>drum(x,.6,.16,.25,.075,.36)),
+ ...part(.08,72,x=>cym(x,.62,-.46,.33,.16)),...part(.05,73,x=>{cym(x,-.8,-.14,.19,0);cym(x,-.8,-.085,.19,0)}),...part(.06,0,x=>cym(x,-.4,-.6,.27,-.14))];
+const beats={70:[[0,.5],[1,.35],[2,.5],[3,.35]],71:[[2.667,1]],72:[[0,1],[1,1],[1.667,.7],[2,1],[3,1],[3.667,.7]],73:[[1,1],[3,1]]};
 const hit=(g,b)=>{let v=0;for(const[h,f]of beats[g]){const d=((b-h)%4+4)%4;v=Math.max(v,f*Math.exp(-d*5))}return v};
 
 // ---------- pack ----------
 // Same top-to-bottom order in every scene, so a dot travels a short way between homes.
 const scenes=[P0,car,robots,italy,kit].map((s,k)=>{while(s.length<N)s.push([...s[Math.floor(Math.random()*s.length)]]);s.length=N;if(k)s.sort((p,q)=>(p[1]-q[1])+(Math.random()-.5)*.25);
- const f=new Float32Array(N*5);s.forEach((p,i)=>f.set([p[0],p[1],p[2],p[3],p[4]||0],i*5));return f});
-const rnd=Float32Array.from({length:N},Math.random),ox=new Float32Array(N),oy=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),down=new Float32Array(N),bx=new Float32Array(N),by=new Float32Array(N);
-const out=new Float32Array(N*8);
+ const f=new Float32Array(N*4);s.forEach((p,i)=>f.set([p[0],p[1],p[2],p[3]+(p[4]||0)*.9],i*4));return f});
+const rnd=Float32Array.from({length:N},Math.random),ox=new Float32Array(N),oy=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),down=new Float32Array(N),push=new Float32Array(N*3);
 
-for(let i=0;i<N;i++)out.set([col[i*3],col[i*3+1],col[i*3+2]],i*8+4);
-
-// ---------- drawing ----------
-const gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
-let w=0,h=0,dpr=1,u={},c2=null;
+// ---------- drawing: the graphics card works out every dot's position, so scrolling stays light ----------
+const VS=`precision highp float;
+attribute vec4 a,b,c;attribute vec3 o,d,s;
+uniform vec2 r;uniform vec3 pa,pb;uniform float D,T,m,X,S0,cell,wob;uniform vec4 H,tr[8];uniform vec2 ct[19],rm;
+varying vec3 k;varying float z,w;
+float sm(float v){v=clamp(v,0.,1.);return v*v*(3.-2.*v);}
+vec3 home(vec4 v,vec3 P){
+ float g=floor(v.w),q=fract(v.w)/.9;vec2 p=v.xy;float n=v.z;
+ if(g<1.){}
+ else if(g<3.){vec2 e=vec2(g<2.?-.53:.55,.3),u=p-e;float C=cos(T*2.6),S=-sin(T*2.6);p=e+vec2(u.x*C-u.y*S,u.x*S+u.y*C);}
+ else if(g<4.)p.x=mod(p.x+1.+T*.75,2.)-1.;
+ else if(g<7.)n*=.45+.75*max(0.,sin(T*3.2-(g-4.)*.9));
+ else if(g<30.){vec4 e=tr[int(g-10.)];p=e.xy+vec2(p.x*e.z-p.y*e.w,p.x*e.w+p.y*e.z);}
+ else if(g<31.){}
+ else if(g<32.)n*=1.+.25*sin(T*4.);
+ else if(g<60.){vec2 e=ct[int(g-40.)],h=(e+rm)*.5+vec2(e.y-rm.y,rm.x-e.x)*.18;float i=1.-q;p=i*i*e+2.*i*q*h+q*q*rm;n*=fract(q-T*.45-g*.37)>.86?1.55:.5;}
+ else if(g<71.)p=vec2(0.,.42)+(p-vec2(0.,.42))*(1.+.07*H.x);
+ else if(g<72.)p=vec2(-.52,.27)+(p-vec2(-.52,.27))*(1.+.07*H.y);
+ else if(g<73.)p.y+=(p.x-.62)*wob*.22*H.z;
+ else p.y-=.035*H.w;
+ return vec3(P.xy+p*P.z,n*cell*P.z);}
+void main(){
+ float R=c.w,x=S0*sm(X*1.5-R*.5),e=sm(m*1.5-R*.5);
+ vec4 A=a;if(S0>0.){float v=sin(x*3.14159)*(R-.5)*.5;A.xyz=mix(A.xyz,s,x);A.xy+=vec2(v,v*.6);}
+ vec3 p=home(A,pa);if(e>0.){p=mix(p,home(b,pb),e);float v=sin(e*3.14159)*(R-.5)*pa.z*.35;p.xy+=vec2(v,v*.6);}
+ vec2 g=(p.xy+o.xy)*D;float y=max(0.,p.z)*D;
+ gl_Position=vec4(g.x/r.x*2.-1.,1.-g.y/r.y*2.,0.,1.);gl_PointSize=y+1.;z=y+1.;w=min(y,1.);
+ k=mix(mix(mix(c.rgb,d,x),vec3(1.,.894,.855),S0>0.?e:1.),vec3(1.,.322,.196),o.z);}`;
+const FS='precision mediump float;varying vec3 k;varying float z,w;void main(){float q=length(gl_PointCoord-.5)*z;gl_FragColor=vec4(k,clamp(z*.5-q,0.,1.)*w);}';
+const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'}),U={},buf={};
 if(gl){
- const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
- gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec4 d;attribute vec4 c;varying vec4 k;varying float o;uniform vec2 r;varying float s;varying float z;void main(){gl_Position=vec4(d.x/r.x*2.-1.,1.-d.y/r.y*2.,0,1);gl_PointSize=d.z+1.;z=d.z+1.;o=min(d.z,1.);s=d.w;k=c;}'));
- gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 k;varying float o;varying float s;varying float z;void main(){float q=length(gl_PointCoord-.5)*z;float a=clamp(z*.5-q,0.,1.)*o;gl_FragColor=vec4(mix(mix(k.rgb,vec3(1.,.894,.855),k.a),vec3(1.,.322,.196),s),a);}'));
- gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.bindAttribLocation(p,0,'d');gl.bindAttribLocation(p,1,'c');gl.linkProgram(p);gl.useProgram(p);
- gl.vertexAttribPointer(0,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,16);u.r=gl.getUniformLocation(p,'r');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-}else c2=cv.getContext('2d');
-const resize=()=>{w=pin.clientWidth;h=pin.clientHeight;dpr=Math.min(devicePixelRatio||1,2.5);cv.width=w*dpr;cv.height=h*dpr;if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.r,cv.width,cv.height)}};
-const place=k=>{if(w>=860){const S=k?Math.min(w*.265,h*.43):Math.min(w*.3,h*.47);return[Math.min(w*.72,w/2+430),k?h*.5:h-S,S]}
- const S=k?Math.min(w*.46,h*.25):Math.min(w*.5,h*.27);return[w/2,k?h*.09+S+18:h*.1+S,S]};
+ const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+ ['a','b','c','o','d','s'].forEach((n,i)=>{gl.bindAttribLocation(p,i,n);gl.enableVertexAttribArray(i)});gl.linkProgram(p);gl.useProgram(p);
+ for(const n of['r','pa','pb','D','T','m','X','S0','cell','wob','H','tr','ct','rm'])U[n]=gl.getUniformLocation(p,n);
+ const still=(i,size,data)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);if(i!=null)gl.vertexAttribPointer(i,size,gl.FLOAT,false,0,0);return b};
+ const c=new Float32Array(N*4),s=new Float32Array(N*3);for(let i=0;i<N;i++){c.set([col[i*3],col[i*3+1],col[i*3+2],rnd[i]],i*4);s.set([posB[i*2],posB[i*2+1],sizB[i]],i*3)}
+ still(2,4,c);still(4,3,colB);still(5,3,s);buf.o=still(3,3,push);buf.s=scenes.map(f=>still(null,4,f));
+ gl.uniform2fv(U.ct,cities.flat());gl.uniform2fv(U.rm,rome);gl.uniform1f(U.cell,2/G);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(59/255,7/255,24/255,1);
+}
+
+// ---------- layout ----------
+// Wide screens: the picture is pinned beside the text. Phones: nothing is pinned. Each step leaves a gap for its picture,
+// the picture rides along with the page, and its dots slip behind the text to build the next one.
+const SPAN=[[-1,.62],[-.76,.56],[-.95,.95],[-.97,.97],[-.8,.9]],PAD=34,HEAD=50;
+let w=0,h=0,sh=0,dpr=1,phone=false,tops=[],lens=[],mids=[],size=[],storyH=0,org=0;
+const layout=()=>{
+ w=pin.clientWidth;h=pin.clientHeight;sh=$('#small').clientHeight;phone=w<860;dpr=Math.min(devicePixelRatio||1,phone?2:2.5);
+ const W=Math.round(w*dpr),V=Math.round(h*dpr);if(cv.width!==W||cv.height!==V){cv.width=W;cv.height=V;if(gl){gl.viewport(0,0,W,V);gl.uniform2f(U.r,W,V)}}
+ size=phone?[Math.min(w*.6,sh*.285),w*.485,Math.min(w*.46,sh*.31),Math.min(w*.57,sh*.34),Math.min(w*.48,sh*.36)]:[0,1,1,1,1].map(k=>k?Math.min(w*.265,h*.43):Math.min(w*.3,h*.47));
+ steps.forEach((s,k)=>{s.firstElementChild.style.paddingTop=phone?(k?(SPAN[k][1]-SPAN[k][0])*size[k]+PAD*2:HEAD+(SPAN[0][1]+1)*size[0])+'px':''});
+ tops=steps.map(s=>s.offsetTop);lens=steps.map(s=>s.offsetHeight);storyH=story.offsetHeight;
+ mids=tops.map((y,k)=>k?y+PAD-SPAN[k][0]*size[k]:HEAD+size[0])};
+const place=k=>phone?[w/2,mids[k]-org,size[k]]:[Math.min(w*.72,w/2+430),k?h*.5:h-size[0],size[k]];
 
 // ---------- animation ----------
-let tint=false,backup=0,mix=0,scene=0,last=0,t=0,bad=0,since=0,msg='',seen=true,queued=false;
-const say=(s,b)=>{if(s!==msg){hud.textContent=msg=s;hud.classList.toggle('bad',b)}};
+let backup=0,mix=0,scene=0,m=0,last=0,t=0,seen=true,queued=false,busy=false;
+const move=dt=>{ // Only dots that were knocked away need this.
+ let live=0;
+ for(let i=0;i<N;i++){
+  if(down[i]>0){down[i]-=dt;vy[i]+=420*dt;const f=Math.exp(-dt*2.2);vx[i]*=f;vy[i]*=f}
+  else if(ox[i]||oy[i]){const K=46,C=12;vx[i]+=(-K*ox[i]-C*vx[i])*dt;vy[i]+=(-K*oy[i]-C*vy[i])*dt;if(Math.abs(ox[i])+Math.abs(oy[i])<.4&&Math.abs(vx[i])+Math.abs(vy[i])<4)ox[i]=oy[i]=vx[i]=vy[i]=0}
+  ox[i]+=vx[i]*dt;oy[i]+=vy[i]*dt;const off=Math.abs(ox[i])+Math.abs(oy[i]);
+  if(down[i]>0||off)live++;
+  push[i*3]=ox[i];push[i*3+1]=oy[i];push[i*3+2]=down[i]>0?1:clamp(off/90)}
+ busy=live>0;if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,buf.o);gl.bufferData(gl.ARRAY_BUFFER,push,gl.DYNAMIC_DRAW)}};
 const frame=now=>{
  queued=false;const dt=Math.min(.04,(now-last)/1000||.016);last=now;if(!calm)t+=dt;mix=calm?backup:backup?Math.min(1,mix+dt/1.5):Math.max(0,mix-dt/1.5);
- const top=-story.getBoundingClientRect().top;let k=0;while(k<steps.length-1&&top>=steps[k+1].offsetTop)k++;scene=k;
- const f=k<steps.length-1?clamp((top-steps[k].offsetTop)/steps[k].offsetHeight):0,m=clamp((f-.42)/.55);
- const k1=Math.min(k+1,4),A=scenes[k],B=scenes[k1],pa=place(k),pb=place(k1),cell=2/G;
- const tr=Array.from({length:R},(_,j)=>track(j,t)),b=t/.43,hs={50:hit(50,b),51:hit(51,b),52:hit(52,b),53:hit(53,b)};
- const home=(s,i,pl,o)=>{let x=s[i*5],y=s[i*5+1],z=s[i*5+2];if(s===scenes[0]&&mix>0){const e=smooth(mix*1.5-rnd[i]*.5),w=Math.sin(e*Math.PI)*(rnd[i]-.5)*.5;x+=(posB[i*2]-x)*e+w;y+=(posB[i*2+1]-y)*e+w*.6;z+=(sizB[i]-z)*e}const g=s[i*5+3];
-  if(g){if(g<3){const c=W[g-1],q=-t*2.6,X=x-c[0],Y=y-c[1];x=c[0]+X*Math.cos(q)-Y*Math.sin(q);y=c[1]+X*Math.sin(q)+Y*Math.cos(q)}
-   else if(g===3)x=((x+1+t*.75)%2+2)%2-1;
-   else if(g<7)z*=.45+.75*Math.max(0,Math.sin(t*3.2-(g-4)*.9));
-   else if(g<30){const r=tr[g-10],C=Math.cos(r[2]),S=Math.sin(r[2]),X=x;x=r[0]+X*C-y*S;y=r[1]+X*S+y*C}
-   else if(g===31)z*=1+.25*Math.sin(t*4);
-   else if(g>=40&&g<50+9){if(g>=50&&s===scenes[4]){const v=hs[g];if(g>=52){const cx=g===52?.62:-.8;y+=(g===52?(x-cx)*Math.sin(b*9)*.22:-.035)*v}else{const cx=g===50?0:-.52,cy=g===50?.42:.27;x=cx+(x-cx)*(1+.07*v);y=cy+(y-cy)*(1+.07*v)}}
-    else{const c=cities[g-40],q=s[i*5+4],mx=(c[0]+rome[0])/2+(c[1]-rome[1])*.18,my=(c[1]+rome[1])/2-(c[0]-rome[0])*.18,e=1-q;
-     x=e*e*c[0]+2*e*q*mx+q*q*rome[0];y=e*e*c[1]+2*e*q*my+q*q*rome[1];const d=((q-t*.45-(g*.37))%1+1)%1;z*=d>.86?1.55:.5}}}
-  o[0]=pl[0]+x*pl[2];o[1]=pl[1]+y*pl[2];o[2]=z*cell*pl[2]};
- const p=[0,0,0],q=[0,0,0];let nb=0,pale=0;
- for(let i=0;i<N;i++){
-  home(A,i,pa,p);pale=k?1:0;
-  if(m>0){const e=smooth((m*1.5-rnd[i]*.5));if(e>0){if(!k)pale=e;home(B,i,pb,q);const arc=Math.sin(e*Math.PI)*(rnd[i]-.5)*pa[2]*.35;p[0]+=(q[0]-p[0])*e+arc;p[1]+=(q[1]-p[1])*e+arc*.6;p[2]+=(q[2]-p[2])*e}}
-  bx[i]=p[0];by[i]=p[1];
-  if(down[i]>0){down[i]-=dt;vy[i]+=420*dt;const fr=Math.exp(-dt*2.2);vx[i]*=fr;vy[i]*=fr}
-  else if(ox[i]||oy[i]){const K=46,D=12;vx[i]+=(-K*ox[i]-D*vx[i])*dt;vy[i]+=(-K*oy[i]-D*vy[i])*dt;if(Math.abs(ox[i])+Math.abs(oy[i])<.4&&Math.abs(vx[i])+Math.abs(vy[i])<4)ox[i]=oy[i]=vx[i]=vy[i]=0}
-  ox[i]+=vx[i]*dt;oy[i]+=vy[i]*dt;
-  const off=Math.abs(ox[i])+Math.abs(oy[i]),is=down[i]>0||off>6;if(is)nb++;
-  out[i*8]=(p[0]+ox[i])*dpr;out[i*8+1]=(p[1]+oy[i])*dpr;out[i*8+2]=Math.max(0,p[2])*dpr;out[i*8+3]=down[i]>0?1:clamp(off/90);out[i*8+7]=pale;if(pale<1&&(mix>0||tint)){const e=smooth(mix*1.5-rnd[i]*.5);for(let j=0;j<3;j++)out[i*8+4+j]=col[i*3+j]+(colB[i*3+j]-col[i*3+j])*e}
- }
- tint=mix>0;if(nb&&!bad)since=now;
- const main=scene===0&&!boot;
- if(main&&backup)say(mix<1||nb?'Drawing down, switching to the real me':'Running on the real me',mix<1||nb>0);
- else if(main&&mix>0)say('Restoring the drawing',false);
- else if(nb)say(`${fmt(N-nb)} of ${fmt(N)} dots up`,true);
- else say(bad&&!boot?`All back in ${((now-since)/1000).toFixed(1)} s`:msg&&!bad&&!/drawing|real me/i.test(msg)?msg:`All ${fmt(N)} dots up`,false);
- if(bad&&!nb)boot=false;bad=nb;
- if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,out,gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,N)}
- else{c2.clearRect(0,0,cv.width,cv.height);for(let i=0;i<N;i++){const j=i*8,z=out[j+2];c2.fillStyle=out[j+3]>.5?'#ff5232':out[j+7]>.5?'#ffe4da':`rgb(${out[j+4]*255|0},${out[j+5]*255|0},${out[j+6]*255|0})`;c2.fillRect(out[j]-z/2,out[j+1]-z/2,z,z)}}
- if(seen&&(!calm||nb||mix!==backup))ask()};
+ const top=-story.getBoundingClientRect().top;org=clamp(top,0,Math.max(0,storyH-h));
+ if(phone){scene=0;while(scene<4&&mids[scene+1]-org<sh*.82)scene++;
+  m=0;if(scene<4){const from=sh*.24,to=sh*.82-(mids[scene+1]-mids[scene]);m=clamp((from-(mids[scene]-org))/(from-to))}}
+ else{scene=0;while(scene<4&&top>=tops[scene+1])scene++;m=scene<4?clamp((clamp((top-tops[scene])/lens[scene])-.42)/.55):0}
+ if(busy)move(dt);
+ if(gl){
+  const k1=Math.min(scene+1,4),bt=t/.43;
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.s[scene]);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,buf.s[k1]);gl.vertexAttribPointer(1,4,gl.FLOAT,false,0,0);
+  gl.uniform3fv(U.pa,place(scene));gl.uniform3fv(U.pb,place(k1));gl.uniform1f(U.D,dpr);gl.uniform1f(U.T,t);gl.uniform1f(U.m,m);gl.uniform1f(U.X,mix);gl.uniform1f(U.S0,scene?0:1);
+  gl.uniform4f(U.H,hit(70,bt),hit(71,bt),hit(72,bt),hit(73,bt));gl.uniform1f(U.wob,Math.sin(bt*9));
+  gl.uniform4fv(U.tr,Array.from({length:R},(_,j)=>{const r=track(j,t);return[r[0],r[1],Math.cos(r[2]),Math.sin(r[2])]}).flat());
+  gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N)}
+ // The portrait stands still, so there is nothing to redraw until something happens.
+ if(seen&&(busy||mix!==backup||(!calm&&(scene>0||m>0))))ask()};
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
 
 // ---------- breaking things ----------
-const knock=(i,dx,dy,f)=>{down[i]=.35+Math.random()*1.3;if(calm)return;const l=Math.hypot(dx,dy)||1;vx[i]=dx/l*f*(.4+Math.random())+(Math.random()-.5)*160;vy[i]=dy/l*f*(.4+Math.random())+(Math.random()-.5)*160-120};
+// Where a dot is right now; only needed at the moment of a click.
+const spotNow=(s,i,P)=>{let x=s[i*4],y=s[i*4+1];const v=s[i*4+3],g=Math.floor(v),q=(v-g)/.9;
+ if(g===3)x=((x+1+t*.75)%2+2)%2-1;
+ else if(g>=10&&g<30){const r=track(g-10,t),C=Math.cos(r[2]),S=Math.sin(r[2]),X=x;x=r[0]+X*C-y*S;y=r[1]+X*S+y*C}
+ else if(g>=40&&g<60){const c=cities[g-40],e=1-q;x=e*e*c[0]+2*e*q*((c[0]+rome[0])/2+(c[1]-rome[1])*.18)+q*q*rome[0];y=e*e*c[1]+2*e*q*((c[1]+rome[1])/2-(c[0]-rome[0])*.18)+q*q*rome[1]}
+ return[P[0]+x*P[2],P[1]+y*P[2]]};
+const now2=i=>{const p=spotNow(scenes[scene],i,place(scene)),e=smooth(m*1.5-rnd[i]*.5);if(e>0&&scene<4){const q=spotNow(scenes[scene+1],i,place(scene+1));p[0]+=(q[0]-p[0])*e;p[1]+=(q[1]-p[1])*e}return p};
+const knock=(i,dx,dy,f)=>{down[i]=.35+Math.random()*1.3;busy=true;if(calm)return;const l=Math.hypot(dx,dy)||1;vx[i]=dx/l*f*(.4+Math.random())+(Math.random()-.5)*160;vy[i]=dy/l*f*(.4+Math.random())+(Math.random()-.5)*160-120};
 // On the portrait, dots leave one here and one there, so the face thins out and never gets a hole.
-const blast=(x,y,rad)=>{const thin=scene===0;if(thin)rad*=3.4;for(let i=0;i<N;i++){const dx=bx[i]+ox[i]-x,dy=by[i]+oy[i]-y,d=Math.hypot(dx,dy);if(thin?Math.random()<.42*(1-d/rad):d<rad*(.75+rnd[i]*.35))knock(i,dx,dy,620*(1.15-d/rad*.6))}ask()};
+const blast=(x,y,rad)=>{const thin=scene===0;if(thin)rad*=3.4;for(let i=0;i<N;i++){const p=now2(i),dx=p[0]+ox[i]-x,dy=p[1]+oy[i]-y,d=Math.hypot(dx,dy);if(thin?Math.random()<.42*(1-d/rad):d<rad*(.75+rnd[i]*.35))knock(i,dx,dy,620*(1.15-d/rad*.6))}ask()};
 const at=(e,r)=>{const q=cv.getBoundingClientRect();blast(e.clientX-q.left,e.clientY-q.top,r)};
-const rad=()=>place(0)[2]*.2;
+const rad=()=>size[0]*.2;
 cv.addEventListener('click',e=>at(e,rad()));
 let px=0,py=0;cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.buttons&1&&Math.hypot(e.clientX-px,e.clientY-py)>24){px=e.clientX;py=e.clientY;at(e,rad()*.5)}});
 // The button takes the drawing down: the photo steps in, then the drawing comes back on its own.
 const kill=$('#kill');let back=0;
-const swap=on=>{clearTimeout(back);backup=on;kill.textContent=on?'Bring it back':'Take it down';
- if(on){const[x,y]=place(0);if(!calm&&scene===0)for(let i=0;i<N;i++)if(Math.random()<1/3)knock(i,bx[i]-x,by[i]-y,520);back=setTimeout(()=>swap(0),8000)}ask()};
+const swap=on=>{clearTimeout(back);backup=on;kill.textContent=on?'Back to the drawing':'See the real me';
+ if(on){const[x,y]=place(0);if(!calm&&scene===0)for(let i=0;i<N;i++)if(Math.random()<1/3){const p=now2(i);knock(i,p[0]-x,p[1]-y,520)}back=setTimeout(()=>swap(0),8000)}ask()};
 kill.addEventListener('click',()=>swap(backup?0:1));
 
 // ---------- start: the dots fall into place ----------
-let boot=!calm;resize();
-if(!calm)for(let i=0;i<N;i++){const r=Math.random()*TAU,d=120+Math.random()*Math.max(w,h)*.5;ox[i]=Math.cos(r)*d;oy[i]=Math.sin(r)*d;down[i]=.001+rnd[i]*.35}
-const ro=new ResizeObserver(()=>{resize();ask()});ro.observe(pin);
+layout();
+if(!calm){for(let i=0;i<N;i++){const r=Math.random()*TAU,d=120+Math.random()*Math.max(w,h)*.5;ox[i]=Math.cos(r)*d;oy[i]=Math.sin(r)*d;down[i]=.001+rnd[i]*.35}busy=true}
+const ro=new ResizeObserver(()=>{layout();ask()});ro.observe(pin);ro.observe(story);
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)ask()});io.observe(story);
 addEventListener('scroll',ask,{passive:true});ask();
 }

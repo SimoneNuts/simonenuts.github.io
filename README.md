@@ -2,9 +2,9 @@
 
 My personal site: [simonenuts.github.io](https://simonenuts.github.io/)
 
-The portrait is 17,690 dots drawn with WebGL. Click it and it repairs itself; take it down and a photo steps in. While you scroll, the same dots become a car, a robot fleet, a map of Italy and a drum kit.
+The portrait is 17,690 dots drawn with WebGL. Click it and it repairs itself, or swap the drawing for a photo. While you scroll, the same dots become a car, a robot fleet, a map of Italy and a drum kit.
 
-Plain HTML, CSS and JavaScript: no framework, no build step, no tracking.
+The graphics card places every dot, so the page stays smooth on phones. Plain HTML, CSS and JavaScript: no framework, no build step, no tracking.
 
 | File | What it holds |
 | --- | --- |
