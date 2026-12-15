@@ -38,6 +38,7 @@ header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:unde
 .step>div>*{max-width:min(44vw,540px)}.step a,.step button{pointer-events:auto}
 .step:last-child{min-height:100vh;min-height:100svh}
 h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weight:900}
+.step h1{max-width:none;width:min-content}
 .step .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45}
 .who{color:var(--rose);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
@@ -45,6 +46,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 @media(max-width:859px){
  header{justify-content:center;gap:24px;padding-block:6px}
  .step{padding:0}.step>div{justify-content:flex-end;gap:0}
+ .step h1{width:auto;padding-right:calc(100% - 5.2em)}
  .step>div>*{max-width:none;background:var(--wine);padding:0 20px 12px;margin:0}
  .step>div>:first-child{padding-top:18px}.step>div>:last-child{padding-bottom:26px}
  .step .lead{font-size:17px}h1{font-size:clamp(46px,15vw,84px)}
@@ -56,7 +58,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 <section id="story" aria-label="Introduction">
  <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas><div id="hud" aria-hidden="true"></div></div></div>
  <div class="step"><div>
-  <h1>Simone Le Noci</h1>
+  <h1>Simone Le&nbsp;Noci</h1>
   <p class="lead">Backend engineer. I build the services other teams depend on, so staying up is the whole job.</p>
   <p class="hint">This portrait is a system of <span id="n">17,690</span> dots. Click it and it repairs itself. Take it down and the real me steps in.</p>
   <p class="row"><button class="btn" id="kill" type="button">Take it down</button></p>
