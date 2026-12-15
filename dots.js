@@ -1,6 +1,6 @@
 // Every dot has one home per scene. Scrolling blends between homes; a click pushes dots off, and a spring brings them back.
 {
-const $=s=>document.querySelector(s),cv=$('#c'),story=$('#story'),pin=$('#pin'),steps=[...document.querySelectorAll('.step')];
+const $=s=>document.querySelector(s),cv=$('#c'),real=$('#real'),story=$('#story'),pin=$('#pin'),steps=[...document.querySelectorAll('.step')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,G=DATA.g;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
 
@@ -83,7 +83,7 @@ const rnd=Float32Array.from({length:N},Math.random),ox=new Float32Array(N),oy=ne
 // ---------- drawing: the graphics card works out every dot's position, so scrolling stays light ----------
 const VS=`precision highp float;
 attribute vec4 a,b,c;attribute vec3 o,d,s;
-uniform vec2 r;uniform vec3 pa,pb;uniform float D,T,m,X,S0,cell,wob;uniform vec4 H,tr[8];uniform vec2 ct[19],rm;
+uniform vec2 r;uniform vec3 pa,pb;uniform float D,T,m,X,S0,cell,wob,F;uniform vec4 H,tr[8];uniform vec2 ct[19],rm;
 varying vec3 k;varying float z,w;
 float sm(float v){v=clamp(v,0.,1.);return v*v*(3.-2.*v);}
 vec3 home(vec4 v,vec3 P){
@@ -106,14 +106,14 @@ void main(){
  vec4 A=a;if(S0>0.){float v=sin(x*3.14159)*(R-.5)*.5;A.xyz=mix(A.xyz,s,x);A.xy+=vec2(v,v*.6);}
  vec3 p=home(A,pa);if(e>0.){p=mix(p,home(b,pb),e);float v=sin(e*3.14159)*(R-.5)*pa.z*.35;p.xy+=vec2(v,v*.6);}
  vec2 g=(p.xy+o.xy)*D;float y=max(0.,p.z)*D;
- gl_Position=vec4(g.x/r.x*2.-1.,1.-g.y/r.y*2.,0.,1.);gl_PointSize=y+1.;z=y+1.;w=min(y,1.);
+ gl_Position=vec4(g.x/r.x*2.-1.,1.-g.y/r.y*2.,0.,1.);gl_PointSize=y+1.;z=y+1.;w=min(y,1.)*F;
  k=mix(mix(mix(c.rgb,d,x),vec3(1.,.894,.855),S0>0.?e:1.),vec3(1.,.322,.196),o.z);}`;
 const FS='precision mediump float;varying vec3 k;varying float z,w;void main(){float q=length(gl_PointCoord-.5)*z;gl_FragColor=vec4(k,clamp(z*.5-q,0.,1.)*w);}';
 const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'}),U={},buf={};
 if(gl){
  const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
  ['a','b','c','o','d','s'].forEach((n,i)=>{gl.bindAttribLocation(p,i,n);gl.enableVertexAttribArray(i)});gl.linkProgram(p);gl.useProgram(p);
- for(const n of['r','pa','pb','D','T','m','X','S0','cell','wob','H','tr','ct','rm'])U[n]=gl.getUniformLocation(p,n);
+ for(const n of['r','pa','pb','D','T','m','X','S0','cell','wob','F','H','tr','ct','rm'])U[n]=gl.getUniformLocation(p,n);
  const still=(i,size,data)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);if(i!=null)gl.vertexAttribPointer(i,size,gl.FLOAT,false,0,0);return b};
  const c=new Float32Array(N*4),s=new Float32Array(N*3);for(let i=0;i<N;i++){c.set([col[i*3],col[i*3+1],col[i*3+2],rnd[i]],i*4);s.set([posB[i*2],posB[i*2+1],sizB[i]],i*3)}
  still(2,4,c);still(4,3,colB);still(5,3,s);buf.o=still(3,3,push);buf.s=scenes.map(f=>still(null,4,f));
@@ -132,11 +132,14 @@ const layout=()=>{
  size=phone?[Math.min(w*.6,sh*.285),w*.485,Math.min(w*.46,sh*.31),Math.min(w*.57,sh*.34),Math.min(w*.48,sh*.36)]:[0,1,1,1,1].map(k=>k?Math.min(w*.265,h*.43):Math.min(w*.3,h*.47));
  steps.forEach((s,k)=>{s.firstElementChild.style.paddingTop=phone?(k?(SPAN[k][1]-SPAN[k][0])*size[k]+PAD*2:HEAD+(SPAN[0][1]+1)*size[0])+'px':''});
  tops=steps.map(s=>s.offsetTop);lens=steps.map(s=>s.offsetHeight);storyH=story.offsetHeight;
- mids=tops.map((y,k)=>k?y+PAD-SPAN[k][0]*size[k]:HEAD+size[0])};
+ mids=tops.map((y,k)=>k?y+PAD-SPAN[k][0]*size[k]:HEAD+size[0]);
+ // The sharp photo sits exactly over the dots: it scrolls with the page on phones and stays pinned on wide screens.
+ const home=phone?pin.parentNode:pin;if(real.parentNode!==home)home.append(real);
+ org=0;const[x,y,z]=place(0);real.style.cssText+=`;left:${x-z}px;top:${y-z}px;width:${2*z}px;height:${2*z}px`};
 const place=k=>phone?[w/2,mids[k]-org,size[k]]:[Math.min(w*.72,w/2+430),k?h*.5:h-size[0],size[k]];
 
 // ---------- animation ----------
-let backup=0,mix=0,scene=0,m=0,last=0,t=0,seen=true,queued=false,busy=false;
+let backup=0,mix=0,scene=0,m=0,last=0,t=0,seen=true,queued=false,busy=false,sharp=0;
 const move=dt=>{ // Only dots that were knocked away need this.
  let live=0;
  for(let i=0;i<N;i++){
@@ -153,15 +156,18 @@ const frame=now=>{
   m=0;if(scene<4){const from=sh*.24,to=sh*.82-(mids[scene+1]-mids[scene]);m=clamp((from-(mids[scene]-org))/(from-to))}}
  else{scene=0;while(scene<4&&top>=tops[scene+1])scene++;m=scene<4?clamp((clamp((top-tops[scene])/lens[scene])-.42)/.55):0}
  if(busy)move(dt);
+ // Once the dots have built the face they dissolve into the sharp photo, and come back before anything moves.
+ const want=backup&&mix===1&&!busy&&scene===0&&m===0&&real.complete&&real.naturalWidth?1:0;
+ sharp=calm?want:want?Math.min(1,sharp+dt/.7):Math.max(0,sharp-dt/.22);real.style.opacity=smooth(sharp/.65);
  if(gl){
   const k1=Math.min(scene+1,4),bt=t/.43;
   gl.bindBuffer(gl.ARRAY_BUFFER,buf.s[scene]);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,buf.s[k1]);gl.vertexAttribPointer(1,4,gl.FLOAT,false,0,0);
-  gl.uniform3fv(U.pa,place(scene));gl.uniform3fv(U.pb,place(k1));gl.uniform1f(U.D,dpr);gl.uniform1f(U.T,t);gl.uniform1f(U.m,m);gl.uniform1f(U.X,mix);gl.uniform1f(U.S0,scene?0:1);
+  gl.uniform3fv(U.pa,place(scene));gl.uniform3fv(U.pb,place(k1));gl.uniform1f(U.D,dpr);gl.uniform1f(U.T,t);gl.uniform1f(U.m,m);gl.uniform1f(U.X,mix);gl.uniform1f(U.F,1-smooth((sharp-.6)/.4));gl.uniform1f(U.S0,scene?0:1);
   gl.uniform4f(U.H,hit(70,bt),hit(71,bt),hit(72,bt),hit(73,bt));gl.uniform1f(U.wob,Math.sin(bt*9));
   gl.uniform4fv(U.tr,Array.from({length:R},(_,j)=>{const r=track(j,t);return[r[0],r[1],Math.cos(r[2]),Math.sin(r[2])]}).flat());
   gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N)}
  // The portrait stands still, so there is nothing to redraw until something happens.
- if(seen&&(busy||mix!==backup||(!calm&&(scene>0||m>0))))ask()};
+ if(seen&&(busy||mix!==backup||sharp!==want||(!calm&&(scene>0||m>0))))ask()};
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
 
 // ---------- breaking things ----------
@@ -182,7 +188,7 @@ let px=0,py=0;cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&
 // The button takes the drawing down: the photo steps in, then the drawing comes back on its own.
 const kill=$('#kill');let back=0;
 const swap=on=>{clearTimeout(back);backup=on;kill.textContent=on?'Back to the drawing':'See the real me';
- if(on){const[x,y]=place(0);if(!calm&&scene===0)for(let i=0;i<N;i++)if(Math.random()<1/3){const p=now2(i);knock(i,p[0]-x,p[1]-y,520)}back=setTimeout(()=>swap(0),8000)}ask()};
+ if(on){const[x,y]=place(0);if(!calm&&scene===0)for(let i=0;i<N;i++)if(Math.random()<1/3){const p=now2(i);knock(i,p[0]-x,p[1]-y,520)}back=setTimeout(()=>swap(0),11000)}ask()};
 kill.addEventListener('click',()=>swap(backup?0:1));
 
 // ---------- start: the dots fall into place ----------
@@ -191,4 +197,6 @@ if(!calm){for(let i=0;i<N;i++){const r=Math.random()*TAU,d=120+Math.random()*Mat
 const ro=new ResizeObserver(()=>{layout();ask()});ro.observe(pin);ro.observe(story);
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)ask()});io.observe(story);
 addEventListener('scroll',ask,{passive:true});ask();
+// Fetch the photo once the page is up, so it never delays the first view.
+real.onload=ask;const get=()=>{real.src='real.webp'};document.readyState==='complete'?get():addEventListener('load',get);
 }

@@ -28,7 +28,7 @@ a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid var(--red
 header{position:absolute;z-index:5;inset:0 0 auto;padding:18px max(5vw,20px);display:flex;justify-content:flex-end;gap:26px;font-weight:600;font-size:16px}
 header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline}
 #story{position:relative}
-#rail{position:absolute;inset:0}
+#rail{position:absolute;inset:0;overflow-x:clip}
 #pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #pin canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .step{position:relative;min-height:150vh;pointer-events:none;padding:0 max(5vw,20px)}
@@ -41,6 +41,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 .who{color:var(--rose);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 .hint{color:var(--rose);font-size:16px}
+#real{position:absolute;opacity:0;pointer-events:none;max-width:none}
 #small{position:absolute;visibility:hidden;width:1px;height:100vh;height:100svh}
 /* Phones: no pinned text, everything moves with the finger. dots.js sets each gap for the picture. */
 @media(max-width:859px){
@@ -65,7 +66,7 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 <main>
 <section id="story" aria-label="Introduction">
  <div id="small" aria-hidden="true"></div>
- <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas></div></div>
+ <div id="rail"><div id="pin"><canvas id="c" role="img" aria-label="An illustrated portrait of Simone made of dots, eyes closed and smiling, in a red blazer. While scrolling it becomes a car, a robot fleet, a map of Italy and a drum kit."></canvas><img id="real" alt=""></div></div>
  <div class="step"><div>
   <h1>Simone Le&nbsp;Noci</h1>
   <p class="lead">Backend engineer. I build the services other teams depend on, so staying up is the whole job.</p>
@@ -177,6 +178,6 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
  <img src="photo.jpg" width="720" height="720" alt="Simone smiling, with round glasses, a white shirt and a navy jacket">
 </div><small>© 2026 Simone Le Noci, Puglia, Italy</small></footer>
 
-<script src="data.js?v=3"></script>
-<script src="dots.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="dots.js?v=4"></script>
 </body></html>
