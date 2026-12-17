@@ -107,6 +107,8 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 .feat .t{justify-content:center}.feat h3{font-size:clamp(34px,4.4vw,60px)}
 .feat .pic{background:#f39a4b;height:clamp(340px,42vw,540px);display:flex;justify-content:center;overflow:hidden}
 .feat img{width:min(62%,300px);height:auto;align-self:flex-start;margin-top:48px;border-radius:26px;border:7px solid var(--deep)}
+.feat+.feat{margin-top:24px}.feat .sea{background:#8ec7c4;height:auto;min-height:clamp(300px,42vw,540px);position:relative}
+.feat .sea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:0}.feat small{font-size:15px;line-height:1.45}
 #projects .btn{background:var(--deep);color:var(--shell)}#projects .btn:hover{background:var(--red);color:var(--deep)}
 .duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:24px}
 .enr{background:#eae6dc;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
@@ -118,6 +120,12 @@ h1{font-size:clamp(54px,8.6vw,136px);line-height:.88;font-stretch:112%;font-weig
 </style>
 <section id="projects" class="band"><div class="in">
  <h2>Projects you can open</h2>
+ <article class="feat"><div class="t"><h3>Meanwhile Islands</h3>
+  <p>A tiny world that goes on without you. Fish come first, then animals, then someone lights a fire and builds a village. Nobody controls it, and everyone sees the same moment.</p>
+  <p>There is no server: plain JavaScript works out the whole history from one number and the clock. Now and then, a scheduled AI agent adds a page to it.</p>
+  <p class="row"><a class="btn" href="https://simonenuts.github.io/meanwhile-islands/">Take a look</a><a href="https://github.com/SimoneNuts/meanwhile-islands">Read the code</a></p>
+  <small>The village is from a test run. The real world began as bare rock on 17&nbsp;December&nbsp;2026.</small></div>
+  <div class="pic sea"><img src="islands.jpg" width="1520" height="1280" loading="lazy" alt="A small green island seen from above, with a village, a windmill, a waterfall and sailing boats"></div></article>
  <article class="feat"><div class="t"><h3>CozyMix</h3>
   <p>An ambient sound mixer for focus, rest or sleep: rain on the window, a fireplace, a night train. No account, no ads and no tracking, and it works offline.</p>
   <p>Built with Next.js, TypeScript and Web Audio, with unit and end-to-end tests behind every deploy.</p>
